@@ -2,6 +2,7 @@ import React from "react";
 import Icon from "./icon";
 import { cva, type VariantProps } from "class-variance-authority";
 import Text from "./text";
+import SpinnerIcon from "../assets/icons/spinner.svg?react";
 
 export const buttonVariants = cva(
   "flex items-center justify-center cursor-ponter transition rounded-lg group gap-2",
@@ -16,11 +17,15 @@ export const buttonVariants = cva(
       disabled: {
         true: "opacity-50 pointer-events-none",
       },
+      handle: {
+        true: "pointer-events-none",
+      },
     },
     defaultVariants: {
       variant: "primary",
       size: "md",
       disabled: false,
+      handle: false,
     },
   },
 );
@@ -56,6 +61,7 @@ interface ButtonProps
     Omit<React.ComponentProps<"button">, "size" | "disabled">,
     VariantProps<typeof buttonVariants> {
   icon?: React.ComponentProps<typeof Icon>["svg"];
+  handle?: boolean;
 }
 
 export default function Button({
@@ -64,7 +70,8 @@ export default function Button({
   disabled,
   className,
   children,
-  icon: IconComponent,
+  icon,
+  handle,
   ...props
 }: ButtonProps) {
   return (
@@ -72,9 +79,10 @@ export default function Button({
       className={buttonVariants({ variant, size, disabled, className })}
       {...props}
     >
-      {IconComponent && (
+      {icon && (
         <Icon
-          svg={IconComponent}
+          svg={handle ? SpinnerIcon : icon}
+          animate={handle}
           className={buttonIconVariants({ variant, size })}
         />
       )}

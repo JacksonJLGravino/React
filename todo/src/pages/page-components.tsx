@@ -39,6 +39,9 @@ export default function PageComponents() {
 
         <div>
           <Button icon={TrashIcon}>Nova tarefa</Button>
+          <Button icon={TrashIcon} handle>
+            Criando...
+          </Button>
         </div>
 
         <div>
@@ -46,6 +49,7 @@ export default function PageComponents() {
           <ButtonIcon icon={CheckIcon} variant="secondary" />
           <ButtonIcon icon={TrashIcon} variant="tertiary" />
           <ButtonIcon icon={TrashIcon} variant="tertiary" loading />
+          <ButtonIcon icon={TrashIcon} handle />
         </div>
 
         <div>

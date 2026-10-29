@@ -2,6 +2,7 @@ import type React from "react";
 import Icon from "./icon";
 import { cva, type VariantProps } from "class-variance-authority";
 import Skeleton from "./skeleton";
+import SpinnerIcon from "../assets/icons/spinner.svg?react";
 
 export const buttonIconVariants = cva(
   "inline-flex items-center justify-center cursor-pointer transition group",
@@ -17,11 +18,13 @@ export const buttonIconVariants = cva(
         sm: "w-6 h-6 p-1 rounded",
       },
       disabled: { true: "opacity-50 pointer-events-none" },
+      handle: { true: "pointer-events-none" },
     },
     defaultVariants: {
       variant: "primary",
       size: "sm",
       disabled: false,
+      handle: false,
     },
   },
 );
@@ -50,6 +53,7 @@ interface ButtonIconProps
     Omit<React.ComponentProps<"button">, "size" | "disabled"> {
   icon: React.ComponentProps<typeof Icon>["svg"];
   loading?: boolean;
+  handle?: boolean;
 }
 
 export default function ButtonIcon({
@@ -59,6 +63,7 @@ export default function ButtonIcon({
   className,
   icon,
   loading,
+  handle,
   ...props
 }: ButtonIconProps) {
   if (loading) {
@@ -71,10 +76,20 @@ export default function ButtonIcon({
   }
   return (
     <button
-      className={buttonIconVariants({ variant, size, disabled, className })}
+      className={buttonIconVariants({
+        variant,
+        size,
+        disabled,
+        className,
+        handle,
+      })}
       {...props}
     >
-      <Icon className={buttonIconIconVariants({ size, variant })} svg={icon} />
+      <Icon
+        className={buttonIconIconVariants({ size, variant })}
+        animate={handle}
+        svg={handle ? SpinnerIcon : icon}
+      />
     </button>
   );
 }
