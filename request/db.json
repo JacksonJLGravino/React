@@ -1,0 +1,29 @@
+{
+  "users": [
+    {
+      "id": "gus",
+      "name": "Gustavo"
+    },
+    {
+      "id": "hele",
+      "name": "Helena"
+    },
+    {
+      "id": "MMcuTd9WOkM",
+      "name": "Jackson"
+    },
+    {
+      "id": "XxWfac-xa6o",
+      "name": "João"
+    },
+    {
+      "id": "Vn4rI1NjPe0",
+      "name": "ana nery"
+    },
+    {
+      "id": "zpr9f-9eK4w",
+      "name": "teste"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
