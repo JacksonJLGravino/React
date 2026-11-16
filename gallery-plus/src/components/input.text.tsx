@@ -56,7 +56,7 @@ export default function InputText({
   ...props
 }: InputTextProps) {
   return (
-    <div className={inputTextContainerVariantes(className)}>
+    <div className={inputTextContainerVariantes({ className })}>
       <div className={inputTextWrapperVariantes({ size, disabled })}>
         {icon && (
           <Icon className={inputTextIconVariants({ size })} svg={icon} />
