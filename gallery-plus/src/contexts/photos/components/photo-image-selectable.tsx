@@ -4,10 +4,10 @@ import ImagePreview from "../../../components/image-preview";
 import InputCheckbox from "../../../components/input-checkbox";
 
 export const PhotoImageSelectableVariants = tv({
-  base: "cursor-pointer relative roundad-lg",
+  base: "cursor-pointer relative rounded-lg",
   variants: {
     select: {
-      true: "outline-2 outline-accent-brand ",
+      true: "outline-2 outline-accent-brand",
     },
   },
 });

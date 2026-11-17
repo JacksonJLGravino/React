@@ -14,35 +14,14 @@ import type { Photo } from "../../photos/models/photo";
 import SelectCheckboxIllustration from "../../../assets/images/select-checkbox.svg?react";
 import Skeleton from "../../../components/skeleton";
 import PhotoImageSelectable from "../../photos/components/photo-image-selectable";
+import usePhotos from "../../photos/hooks/use-photos";
 
 interface AlbumNewDialogProps {
   trigger: React.ReactNode;
 }
 
 export default function AlbumNewDialog({ trigger }: AlbumNewDialogProps) {
-  const isLoadingPhotos = false;
-  const photos: Photo[] = [
-    {
-      id: "123",
-      title: "Ola mundo",
-      imageId: "portrait-shadow.png",
-      albums: [
-        { id: "1", title: "Album 1" },
-        { id: "2", title: "Album 2" },
-        { id: "3", title: "Album 3" },
-      ],
-    },
-    {
-      id: "1234",
-      title: "Ola mundo",
-      imageId: "portrait-shadow.png",
-      albums: [
-        { id: "1", title: "Album 1" },
-        { id: "2", title: "Album 2" },
-        { id: "3", title: "Album 3" },
-      ],
-    },
-  ];
+  const { photos, isLoadingPhotos } = usePhotos();
 
   function handleTogglePhoto(selected: boolean, photoId: string) {
     console.log("selected", selected, "photoId", photoId);
@@ -69,7 +48,7 @@ export default function AlbumNewDialog({ trigger }: AlbumNewDialogProps) {
                   <PhotoImageSelectable
                     key={photo.id}
                     title={photo.title}
-                    src={`/images/${photo.imageId}`}
+                    src={`${import.meta.env.VITE_IMAGES_URL}/${photo.imageId}`}
                     imageClassName="w-20 h-20"
                     onSelectImage={(selected) =>
                       handleTogglePhoto(selected, photo.id)
