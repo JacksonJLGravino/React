@@ -1,3 +1,4 @@
+import { useOptimistic } from 'react'
 import type { Comment } from '../../api/schemas'
 import { StatusBadge } from '../../components/status-badge'
 import { Card, CardContent } from '../../components/ui/card'
@@ -10,6 +11,19 @@ type FeedbackListProps = {
 }
 
 export function FeedbackList({ comments, onChange }: FeedbackListProps) {
+  const [optimisticComments, addOptimisticComment] = useOptimistic<
+    Comment[],
+    Comment
+  >(comments, (currentComments, updatedComment) => {
+    return currentComments.map((comment) =>
+      comment.id === updatedComment.id ? updatedComment : comment
+    )
+  })
+
+  function handleOptimisticChange(updatedComment: Comment) {
+    addOptimisticComment(updatedComment)
+  }
+
   return (
     <Card className="border-studio-border bg-studio-card/90">
       <CardContent className="p-0">
@@ -29,9 +43,12 @@ export function FeedbackList({ comments, onChange }: FeedbackListProps) {
                 {formatRelativeDate(comment.createdAt)}
               </p>
             </div>
-            {comment.status === 'open' && (
-              <FeedbackActions comment={comment} onChange={onChange} />
-            )}
+
+            <FeedbackActions
+              comment={comment}
+              onChange={onChange}
+              onOptimistChange={handleOptimisticChange}
+            />
           </div>
         ))}
       </CardContent>
